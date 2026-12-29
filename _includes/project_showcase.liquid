@@ -1,0 +1,68 @@
+{% assign venue_data = site.data.venues[project.venue_key] %}
+<article class="project-showcase-card">
+  {% if project.img %}
+    <a class="project-showcase-media" href="{{ project.redirect | default: project.url | relative_url }}" aria-label="{{ project.title }} project page">
+      <img src="{{ project.img | relative_url }}" alt="{{ project.title }} overview diagram" loading="lazy">
+    </a>
+  {% endif %}
+
+  <div class="project-showcase-body">
+    <div class="project-showcase-meta">
+      {% if project.venue %}
+        <span
+          class="project-venue-badge"
+          {% if venue_data and venue_data.color != blank %}
+            style="background-color: {{ venue_data.color }};"
+          {% endif %}
+        >
+          {{- project.venue }}{% if project.year %} {{ project.year }}{% endif -%}
+        </span>
+      {% endif %}
+      {% if project.tags %}
+        {% for tag in project.tags %}
+          <span class="project-tag">{{ tag }}</span>
+        {% endfor %}
+      {% endif %}
+    </div>
+
+    <h2 class="project-showcase-title">
+      <a href="{{ project.redirect | default: project.url | relative_url }}">{{ project.title }}</a>
+    </h2>
+
+    {% if project.subtitle %}
+      <p class="project-showcase-subtitle">{{ project.subtitle }}</p>
+    {% endif %}
+
+    {% if project.description %}
+      <p class="project-showcase-desc">{{ project.description }}</p>
+    {% endif %}
+
+    <div class="project-showcase-actions">
+      {% if project.redirect %}
+        <a href="{{ project.redirect }}" class="project-btn project-btn-primary">
+          <i class="fa-solid fa-globe"></i> Project Page
+        </a>
+      {% endif %}
+      {% if project.paper %}
+        <a href="{{ project.paper }}" class="project-btn">
+          <i class="fa-regular fa-file-lines"></i> Paper
+        </a>
+      {% endif %}
+      {% if project.code %}
+        <a href="{{ project.code }}" class="project-btn">
+          <i class="fa-brands fa-github"></i> Code
+        </a>
+      {% endif %}
+      {% if project.poster %}
+        <a href="{{ project.poster | relative_url }}" class="project-btn">
+          <i class="fa-regular fa-image"></i> Poster
+        </a>
+      {% endif %}
+      {% if project.slides %}
+        <a href="{{ project.slides | relative_url }}" class="project-btn">
+          <i class="fa-solid fa-person-chalkboard"></i> Slides
+        </a>
+      {% endif %}
+    </div>
+  </div>
+</article>
