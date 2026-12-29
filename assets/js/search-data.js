@@ -16,6 +16,13 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/publications/";
           },
+        },{id: "nav-projects",
+          title: "Projects",
+          description: "Interactive project webpages, papers, and code for my research.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/projects/";
+          },
         },{id: "nav-teaching",
           title: "Teaching",
           description: "",
@@ -54,7 +61,27 @@ ninja.data = [{
           section: "News",},{id: "news-started-my-ph-d-at-nanyang-technological-university-ntu-singapore-advised-by-prof-woon-seng-gan",
           title: 'Started my Ph.D. at Nanyang Technological University (NTU), Singapore, advised by Prof. Woon-Seng...',
           description: "",
-          section: "News",},{
+          section: "News",},{id: "projects-diflowdubber",
+          title: 'DiFlowDubber',
+          description: "A two-stage discrete flow matching framework for automated video dubbing featuring Content-Consistent Temporal Adaptation and a Face-to-Prosody Mapper.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/diflowdubber/";
+            },},{id: "projects-diflow-tts",
+          title: 'DiFlow-TTS',
+          description: "A zero-shot TTS framework in discrete space combining a deterministic Phoneme-Content Mapper with a Factorized Discrete Flow Denoiser for prosody and acoustic tokens.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/diflowtts/";
+            },},{id: "projects-flowley",
+          title: 'Flowley',
+          description: "An end-to-end, single-stage architecture for synchronized video-to-audio generation using Progressive Soft-masked Cross-Attention and the SoundCap captioning pipeline.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/flowley/";
+            },},{id: "projects-resound",
+          title: 'RESOUND',
+          description: "A lip-to-speech system inspired by source-filter theory that separates acoustic prosody and semantic linguistic paths to synthesize intelligible, expressive speech.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/resound/";
+            },},{
         id: 'social-email',
         title: 'email',
         section: 'Socials',
